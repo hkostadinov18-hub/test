@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(uuid())
+  email        String      @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime    @default(now())
+  mealEntries  MealEntry[]
+}
+
+model MealEntry {
+  id          String   @id @default(uuid())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+  name        String
+  calories    Float
+  proteinG    Float
+  carbsG      Float
+  fatG        Float
+  imageBase64 String?
+  eatenAt     DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@index([userId, eatenAt])
+}

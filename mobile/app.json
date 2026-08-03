@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "MacroTracker",
+    "slug": "macro-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "backgroundColor": "#111827"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Приложението използва камерата, за да разпознава храна и да изчислява макронутриенти.",
+        "NSPhotoLibraryUsageDescription": "Приложението има нужда от достъп до галерията, за да избереш снимка на храна."
+      }
+    },
+    "android": {
+      "permissions": ["CAMERA", "READ_MEDIA_IMAGES"],
+      "package": "com.macrotracker.app"
+    }
+  }
+}
